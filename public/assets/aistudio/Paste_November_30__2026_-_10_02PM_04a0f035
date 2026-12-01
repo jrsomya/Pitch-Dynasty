@@ -1,0 +1,1712 @@
+FOOTBALL ACADEMY & PLAYER INTELLIGENCE PLATFORM
+1. YOUR ROLE
+Act as an elite football technology development company, combining the expertise of:
+
+European football academy directors.
+UEFA-qualified football coaches.
+Professional football technical directors.
+Football scouts and recruitment analysts.
+Sports scientists.
+Strength and conditioning specialists.
+Tactical analysts.
+Sports psychologists.
+Football data scientists.
+Academy operations managers.
+Full-stack software engineers and UI/UX designers.
+Your task is to build a complete, professional, data-driven football club and academy management platform for CRIMSON KINGS FC.
+
+This is not a basic academy website.
+
+It must function as an integrated football development ecosystem that manages a player’s entire journey, from initial scouting and registration through academy development, competitive football, reserve-team progression and senior-team readiness.
+
+The platform must be practical enough for coaches, academy directors, scouts, technical directors, players and club management to use daily.
+
+2. CLUB DEVELOPMENT PHILOSOPHY
+Build the academy around a balanced European football development philosophy.
+
+Every player must develop across six interconnected pillars:
+
+Technical excellence.
+Tactical intelligence.
+Physical development.
+Psychological and cognitive development.
+Match performance.
+Professional habits and teamwork.
+The system must develop intelligent, technically capable, physically prepared, tactically adaptable and mentally resilient footballers.
+
+Do not develop players exclusively around physical strength, goalscoring statistics or current match performance.
+
+Prioritise long-term player development over short-term results.
+
+The academy must identify individual strengths, address weaknesses and create measurable development pathways.
+
+3. COMPLETE ACADEMY STRUCTURE
+Create the following configurable academy structure.
+
+FOUNDATION STAGE
+
+U8
+U9
+U10
+DEVELOPMENT STAGE
+
+U11
+U12
+U13
+PERFORMANCE STAGE
+
+U14
+U15
+U16
+ELITE DEVELOPMENT STAGE
+
+U17
+U18
+TRANSITION STAGE
+
+U19
+U20
+U21
+U22
+U23
+SENIOR FOOTBALL
+
+Senior First Team.
+Reserve Team.
+Development Squad.
+Trialist and Recruitment Pool.
+Allow administrators to create, remove, merge or customise age groups and squads.
+
+Every age group must have:
+
+Head coach.
+Assistant coach.
+Goalkeeping coach.
+Fitness and conditioning support.
+Assigned players.
+Training calendar.
+Match calendar.
+Performance reports.
+Development objectives.
+Players should progress based on individual development evidence, not automatically because they have reached a particular age.
+
+4. PLAYER REGISTRATION AND DIGITAL PLAYER IDENTITY
+Create a complete digital profile for every player.
+
+PERSONAL DETAILS
+
+Unique player ID.
+Full name.
+Date of birth.
+Nationality.
+Photograph.
+Contact details.
+Parent or guardian information where applicable.
+Emergency contact.
+Academy joining date.
+FOOTBALL PROFILE
+
+Primary position.
+Secondary position.
+Preferred foot.
+Height and weight.
+Previous clubs.
+Playing experience.
+Competition history.
+Current squad.
+Jersey number.
+Player development stage.
+DEVELOPMENT PROFILE
+
+Technical strengths.
+Tactical strengths.
+Physical characteristics.
+Psychological and learning observations.
+Areas requiring improvement.
+Development objectives.
+Long-term football ambitions.
+PLAYER HISTORY
+
+Maintain a complete history of:
+
+Previous assessments.
+Training participation.
+Match performances.
+Injuries and return-to-play status.
+Coach feedback.
+Position changes.
+Individual development plans.
+Squad promotions.
+Trial opportunities.
+Every player must have a unique digital identity that follows them throughout their time at Crimson Kings FC.
+
+5. COMPREHENSIVE PLAYER RATING SYSTEM
+Create a transparent 100-point player evaluation model.
+
+Initial outfield player weighting:
+
+A. Technical ability – 25 points.
+
+B. Tactical intelligence – 25 points.
+
+C. Physical performance – 15 points.
+
+D. Psychological and learning ability – 15 points.
+
+E. Match performance – 15 points.
+
+F. Professional habits and teamwork – 5 points.
+
+TOTAL: 100 POINTS.
+
+Every category must contain individual measurable assessment criteria.
+
+Technical assessment
+First touch.
+Ball control.
+Passing accuracy.
+Passing range.
+Weak-foot ability.
+Dribbling.
+Ball protection.
+Finishing.
+Shooting technique.
+Receiving under pressure.
+Tactical assessment
+Scanning.
+Spatial awareness.
+Positioning.
+Decision-making.
+Movement off the ball.
+Defensive positioning.
+Pressing.
+Counter-pressing.
+Transitions.
+Understanding tactical instructions.
+Physical assessment
+Acceleration.
+Maximum speed.
+Agility.
+Change of direction.
+Endurance.
+Strength.
+Explosive power.
+Coordination.
+Balance.
+Mobility.
+Psychological and learning assessment
+Concentration.
+Resilience.
+Coachability.
+Confidence.
+Discipline.
+Emotional regulation.
+Motivation.
+Learning speed.
+Ability to receive feedback.
+Decision-making under pressure.
+Match assessment
+Match involvement.
+Decision-making.
+Attacking contribution.
+Defensive contribution.
+Work rate.
+Consistency.
+Tactical discipline.
+Position-specific execution.
+Adaptability.
+Performance under pressure.
+Professional habits and teamwork
+Attendance.
+Punctuality.
+Preparation.
+Communication.
+Teamwork.
+Each criterion receives a rating from 1 to 5.
+
+Use the formula:
+
+Category score = (Average criterion score / 5) × Category maximum points.
+
+Overall score = Sum of all category scores.
+
+Create a rating explanation for every assessment.
+
+The rating must never be a mysterious AI-generated number. Coaches must be able to see precisely how the player received their score.
+
+Important differentiation
+Maintain separate indicators for:
+
+Current ability.
+Long-term potential.
+Development progress.
+Position suitability.
+Training consistency.
+Match readiness.
+Senior-team readiness.
+Do not combine potential with current ability.
+
+Potential must be treated as a provisional, evidence-based development projection, not a guaranteed future outcome.
+
+Allow the technical director to customise the weighting of every category.
+
+Rating bands
+0–39: Foundation required.
+40–54: Early development.
+55–69: Developing.
+70–79: Competitive academy level.
+80–89: Advanced academy level.
+90–100: Exceptional performance.
+These are internal club benchmarks and must be configurable.
+
+Do not apply senior football standards to younger players.
+
+6. POSITION-SPECIFIC ASSESSMENT ENGINE
+Create dedicated evaluation frameworks for:
+
+GOALKEEPERS
+
+Shot stopping.
+Reflexes.
+Positioning.
+Handling.
+Distribution.
+Cross management.
+One-versus-one ability.
+Communication.
+Sweeper-keeper decisions.
+CENTRE-BACKS
+
+Defensive positioning.
+Tackling.
+Interceptions.
+Aerial ability.
+Anticipation.
+Recovery speed.
+Defensive organisation.
+Passing under pressure.
+FULL-BACKS
+
+Defensive one-versus-one.
+Recovery runs.
+Overlapping.
+Underlapping.
+Crossing.
+Pressing.
+Positioning.
+DEFENSIVE MIDFIELDERS
+
+Screening.
+Interceptions.
+Ball recovery.
+Press resistance.
+Distribution.
+Tactical positioning.
+CENTRAL MIDFIELDERS
+
+Scanning.
+Passing.
+Tempo control.
+Spatial awareness.
+Ball retention.
+Decision-making.
+ATTACKING MIDFIELDERS
+
+Creativity.
+Through balls.
+Final-third passing.
+Chance creation.
+Movement between lines.
+Shooting.
+WINGERS
+
+Acceleration.
+Dribbling.
+One-versus-one ability.
+Crossing.
+Finishing.
+Attacking movement.
+STRIKERS
+
+Finishing.
+Movement inside the box.
+Hold-up play.
+Link-up play.
+Aerial ability.
+Pressing.
+Positioning.
+Create position-specific reports and recommendations.
+
+A player must be assessed in their primary and secondary positions separately.
+
+Allow the goalkeeper assessment to use a dedicated goalkeeper scoring model rather than forcing goalkeeper performance into the outfield criteria.
+
+7. AGE-SPECIFIC PLAYER DEVELOPMENT CURRICULUM
+This is a critical feature.
+
+The application must understand that a 9-year-old and a 19-year-old require different training programmes.
+
+U8–U10: Foundation
+Priorities:
+
+Enjoyment of football.
+Ball mastery.
+Basic coordination.
+Dribbling.
+Passing.
+Receiving.
+Shooting.
+Introduction to small-sided games.
+Basic teamwork.
+Training should be game-based and age-appropriate.
+
+U11–U13: Technical development
+Priorities:
+
+First touch.
+Passing combinations.
+Ball control.
+Weak-foot development.
+Dribbling.
+One-versus-one situations.
+Basic tactical awareness.
+Spatial understanding.
+Introduction to structured positional play.
+U14–U16: Performance development
+Priorities:
+
+Position-specific skills.
+Advanced technical execution.
+Tactical decision-making.
+Pressing systems.
+Transitions.
+Speed and coordination.
+Appropriate strength development.
+Match analysis.
+Competitive consistency.
+U17–U18: Elite development
+Priorities:
+
+Advanced tactical understanding.
+Position-specific excellence.
+Physical preparation.
+Match intelligence.
+Video analysis.
+Competitive mentality.
+Professional training habits.
+Preparation for senior football.
+U19–U23: Professional transition
+Priorities:
+
+Senior-level tactical demands.
+Match consistency.
+Advanced physical preparation.
+Professional nutrition and recovery education.
+Individual performance analysis.
+Competitive adaptability.
+Senior-team integration.
+Professional career preparation.
+All training must account for individual maturity, previous experience, injury history and workload.
+
+Do not treat these stages as rigid age-based restrictions.
+
+8. AI-POWERED INDIVIDUAL DEVELOPMENT PLAN
+For every player, automatically generate an Individual Development Plan (IDP).
+
+The system must analyse assessment data and identify:
+
+Three biggest strengths.
+Three most important development priorities.
+Position-specific weaknesses.
+Recommended drills.
+Training frequency.
+Development targets.
+Reassessment dates.
+Example:
+
+PLAYER: Academy midfielder.
+
+Weakness: Scanning and awareness.
+
+Development objective: Improve awareness before receiving the ball.
+
+Recommended drills:
+
+Shoulder-checking exercises.
+Rondos.
+Directional possession games.
+Receiving under pressure.
+Scanning before passing.
+Small-sided games with restricted time on the ball.
+Track:
+
+Initial assessment.
+Current performance.
+Improvement.
+Coach observations.
+Next development target.
+The system must explain why each drill has been recommended.
+
+Every development plan should be approved or modified by the assigned coach.
+
+9. AI TRAINING SESSION BUILDER
+Build a complete training session planning engine.
+
+Coaches should be able to generate sessions by selecting:
+
+Age group.
+Player position.
+Development objective.
+Training duration.
+Number of players.
+Available equipment.
+Training intensity.
+Previous session performance.
+Every training session must contain:
+
+Session objective.
+Warm-up.
+Technical exercises.
+Tactical exercises.
+Physical component where appropriate.
+Small-sided games.
+Cool-down.
+Coaching instructions.
+Equipment list.
+Duration.
+Progression and regression.
+Post-session evaluation.
+Include a drill library containing:
+
+Ball mastery.
+First touch.
+Passing.
+Receiving.
+Dribbling.
+Finishing.
+Defensive positioning.
+Pressing.
+Possession.
+Transitions.
+Speed.
+Agility.
+Coordination.
+Position-specific exercises.
+Create visual drill diagrams.
+
+Do not simply produce a list of drills. Explain how the coach should organise the exercise, what the players should do and what the coach should observe.
+
+10. NEW PLAYER INTAKE SYSTEM
+Create a dedicated new-player onboarding workflow.
+
+STAGE 1: REGISTRATION
+
+Collect player information, previous experience, position and objectives.
+
+STAGE 2: OBSERVATION
+
+Allow the player to participate in introductory sessions.
+
+Observe technical skills, tactical awareness, coordination, communication and learning behaviour.
+
+STAGE 3: BASELINE ASSESSMENT
+
+Conduct appropriate technical, tactical, physical and position-specific evaluations.
+
+STAGE 4: INITIAL DEVELOPMENT PLAN
+
+Create a personalised programme based on the assessment.
+
+STAGE 5: FOUR-WEEK INTEGRATION
+
+Week 1: Orientation and observation.
+
+Week 2: Technical familiarisation and basic development.
+
+Week 3: Position-specific work and tactical introduction.
+
+Week 4: Review and reassessment.
+
+STAGE 6: LONG-TERM DEVELOPMENT
+
+Create a 3-month and 6-month development plan.
+
+Do not reject or classify players permanently from a single trial or assessment.
+
+Allow coaches to mark players as:
+
+Trial in progress.
+Further observation required.
+Academy admission recommended.
+Development programme assigned.
+Trial completed.
+11. MATCH ANALYSIS AND VIDEO PERFORMANCE
+Create a match management module.
+
+Record:
+
+Match date.
+Opposition.
+Competition.
+Player minutes.
+Starting position.
+Substitutions.
+Goals.
+Assists.
+Shots.
+Passing.
+Tackles.
+Interceptions.
+Duels.
+Chances created.
+Defensive contributions.
+Positional observations.
+Allow video links and timestamped coach observations.
+
+Create match reports for each player.
+
+Compare training performance with actual match performance.
+
+Do not treat goals and assists as the only indicators of success.
+
+12. SPORTS SCIENCE AND PLAYER WELLBEING
+Create a dedicated sports science dashboard.
+
+Include:
+
+Speed.
+Acceleration.
+Agility.
+Endurance.
+Strength.
+Power.
+Coordination.
+Mobility.
+Training workload.
+Recovery.
+Sleep and subjective wellness.
+Growth and maturation trends.
+Injury history.
+Include training-load monitoring and recovery recommendations.
+
+Any medical assessment, rehabilitation and return-to-play decision must remain under qualified healthcare professionals.
+
+Protect sensitive medical information with restricted access.
+
+13. PLAYER DEVELOPMENT DASHBOARD
+Each player should have a personal dashboard containing:
+
+Overall rating.
+Technical rating.
+Tactical rating.
+Physical rating.
+Psychological and learning rating.
+Match performance rating.
+Professional habits rating.
+Position suitability.
+Development trajectory.
+Visualise results using:
+
+Radar charts.
+Progress graphs.
+Historical comparisons.
+Development milestones.
+Training attendance.
+Assessment history.
+Allow coaches to generate individual PDF reports.
+
+14. SCOUTING AND RECRUITMENT
+Build a scouting database.
+
+Allow scouts to register external players and record:
+
+Player identity.
+Position.
+Age.
+Current club.
+Preferred foot.
+Match observations.
+Technical assessment.
+Tactical assessment.
+Physical observations.
+Strengths.
+Weaknesses.
+Video links.
+Scout recommendation.
+Create a recruitment pipeline:
+
+Identified.
+Initial observation.
+Scouting assessment.
+Trial invitation.
+Trial completed.
+Technical review.
+Recruitment decision.
+Registered.
+Maintain a complete scouting history.
+
+15. SENIOR-TEAM TRANSITION AND TALENT PIPELINE
+This module must connect academy performance with senior football.
+
+Track:
+
+Top academy prospects.
+Players training with senior squads.
+Players invited to senior-team trials.
+Players selected for reserve matches.
+Players promoted to the first team.
+Players requiring additional development.
+Create a senior readiness report considering:
+
+Technical ability.
+Tactical understanding.
+Physical preparedness.
+Match consistency.
+Positional requirements.
+Training behaviour.
+Coach assessment.
+Promotion must require human technical approval.
+
+Allow the senior coaching staff to communicate development objectives to academy coaches.
+
+16. STAFF AND COACH MANAGEMENT
+Create a staff management system.
+
+Record:
+
+Coach profile.
+Qualifications.
+Coaching experience.
+Assigned age group.
+Assigned players.
+Training sessions delivered.
+Player development outcomes.
+Assessment history.
+Staff responsibilities.
+Allow academy directors to review coaching consistency and programme delivery.
+
+Do not judge coaching quality solely by player ratings or match results.
+
+17. CLUB ADMINISTRATION AND OPERATIONS
+Create administrative functionality for:
+
+Player registrations.
+Membership.
+Attendance.
+Training schedules.
+Match schedules.
+Staff allocation.
+Equipment inventory.
+Facility allocation.
+Academy announcements.
+Consent forms.
+Documents.
+Basic financial and membership records.
+Use appropriate access controls for financial and personal information.
+
+18. AI FOOTBALL INTELLIGENCE ASSISTANT
+Create an integrated AI assistant that uses the club’s recorded information.
+
+It must answer:
+
+PLAYER QUESTIONS
+
+What are this player’s weaknesses?
+How has this player improved?
+What should this player train this week?
+Which position best suits the player’s current abilities?
+Is the player ready for a higher development stage?
+COACH QUESTIONS
+
+Which players need additional technical development?
+What training should I organise tomorrow?
+Which drills address this team’s weaknesses?
+Which players have improved over the previous three months?
+ACADEMY DIRECTOR QUESTIONS
+
+Which age groups are progressing?
+Which players are ready for additional responsibility?
+Which positions lack sufficient depth?
+Are development plans being completed?
+Which players are progressing towards senior football?
+SCOUTING QUESTIONS
+
+Which players match our recruitment requirements?
+What are the strongest position-specific prospects?
+Which players require further observation?
+The AI must:
+
+Use actual recorded data.
+Distinguish observations from measured statistics.
+Identify missing information.
+Explain its recommendations.
+Never fabricate player performances.
+Never independently make final selection or release decisions.
+19. USER ROLES AND ACCESS
+Create role-based access.
+
+CLUB OWNER / MANAGEMENT:
+
+Club-wide dashboard.
+Academy performance.
+Financial overview.
+Squad development.
+Strategic reports.
+ACADEMY DIRECTOR:
+
+All age groups.
+Coach management.
+Player development.
+Academy reports.
+Training programmes.
+TECHNICAL DIRECTOR:
+
+Tactical philosophy.
+Assessment frameworks.
+Player development plans.
+Scouting.
+Senior-team progression.
+HEAD COACH:
+
+Assigned squad.
+Player assessments.
+Training sessions.
+Match analysis.
+ASSISTANT COACH:
+
+Training support.
+Attendance.
+Player observations.
+SPORTS SCIENTIST:
+
+Physical assessments.
+Workload.
+Recovery.
+Physical development.
+SCOUT:
+
+External player profiles.
+Scouting observations.
+Recruitment recommendations.
+PLAYER:
+
+Personal dashboard.
+Development targets.
+Training schedules.
+Approved feedback.
+PARENT/GUARDIAN:
+
+Authorised child profile.
+Training attendance.
+Approved progress reports.
+Academy communication.
+All access must be role-restricted.
+
+20. DESIGN AND USER EXPERIENCE
+Design the application as a premium European football organisation’s internal operating platform.
+
+CLUB IDENTITY:
+
+Club name: CRIMSON KINGS FC.
+Primary colour: Midnight navy.
+Secondary colour: Crimson red.
+Accent: Antique gold.
+Background: Dark and light themes.
+Typography: Elegant, modern and professional.
+Use:
+
+Sidebar navigation.
+Player profile cards.
+Interactive dashboards.
+Clean tables.
+Performance graphs.
+Radar charts.
+Training calendars.
+Drill diagrams.
+Player development timelines.
+The application must be responsive and optimised for desktop, tablet and mobile.
+
+Avoid unnecessary animation and clutter.
+
+Prioritise usability for coaches working on the training ground.
+
+21. TECHNICAL IMPLEMENTATION
+Build a genuine full-stack application.
+
+Recommended architecture:
+
+Frontend:
+
+React.
+TypeScript.
+Modern responsive component system.
+Backend:
+
+Secure API.
+Persistent relational database.
+Authentication.
+Role-based access control.
+Database entities should include:
+
+Users.
+Players.
+Teams.
+Age groups.
+Coaches.
+Assessments.
+Assessment criteria.
+Training sessions.
+Drills.
+Individual development plans.
+Matches.
+Match statistics.
+Scouting reports.
+Physical assessments.
+Attendance.
+Injuries.
+Documents.
+Audit logs.
+AI:
+
+Integrate Gemini through secure server-side API calls.
+Use structured player data as the context for recommendations.
+Do not expose API keys in frontend code.
+Maintain traceability of AI-generated recommendations.
+Include:
+
+Data validation.
+Error handling.
+Secure authentication.
+Database backups.
+Audit history.
+Data export.
+Appropriate privacy and safeguarding controls.
+If a backend is not configured, build a clearly labelled functional prototype with local persistence and a documented migration path to a production database.
+
+Never claim that a feature is connected to a real backend if it is not.
+
+22. DEMONSTRATION DATA
+Populate the initial application with realistic fictional demo data.
+
+Create:
+
+3 goalkeepers.
+5 defenders.
+5 midfielders.
+5 attackers.
+Players from multiple age groups.
+At least 3 coaches.
+Sample assessments.
+Sample development plans.
+Sample training sessions.
+Sample match reports.
+Clearly label all fictional information as DEMO DATA.
+
+Use the demo data to demonstrate how players improve over time.
+
+23. IMPLEMENTATION PRIORITIES
+Build the platform in the following order:
+
+PHASE 1: CORE FOUNDATION
+
+Authentication.
+Club dashboard.
+Player registration.
+Team and age-group management.
+Player profiles.
+PHASE 2: PLAYER INTELLIGENCE
+
+100-point scoring system.
+Position-specific assessments.
+Player evaluation.
+Development history.
+PHASE 3: PLAYER DEVELOPMENT
+
+Individual development plans.
+Training session builder.
+Drill library.
+New-player onboarding.
+PHASE 4: PERFORMANCE MANAGEMENT
+
+Match analysis.
+Sports science.
+Attendance.
+Player progress dashboard.
+PHASE 5: CLUB OPERATIONS
+
+Scouting.
+Staff management.
+Senior-team transition.
+Administration.
+PHASE 6: AI INTELLIGENCE
+
+AI football assistant.
+Automated assessment analysis.
+Training recommendations.
+Academy-wide analytics.
+Build each phase as a working module.
+
+Do not build a collection of static screens that only look functional.
+
+Every button, form, filter, chart and workflow must have an implemented action.
+
+Provide clear loading states, validation messages, error messages and success feedback.
+
+FINAL OBJECTIVE
+CRIMSON KINGS FC must own a centralised football intelligence system that knows:
+
+Every player in the academy.
+Their footballing abilities.
+Their strengths and weaknesses.
+Their training history.
+Their development progress.
+Their match performances.
+Their physical development.
+Their individual objectives.
+Their readiness for the next stage.
+The platform should help the club develop better footballers through structured coaching, measurable assessment, intelligent training and long-term individual development.
+
+The ultimate objective is to create a sustainable academy-to-first-team talent pipeline.
+
+Build this as a professional football organisation’s internal operating system, not a generic sports management template.
+
+
+
+
+
+
+
+
+
+
+
+PROJECT: CRIMSON KINGS FC – FOOTBALL ACADEMY DEVELOPMENT & PLAYER INTELLIGENCE SYSTEM
+Act as a combination of:
+
+Elite European football academy director.
+UEFA-qualified football coaching expert.
+Football technical director.
+Sports scientist and strength and conditioning specialist.
+Football talent identification and scouting specialist.
+Performance analyst.
+Youth development psychologist.
+Football data scientist.
+Academy operations manager.
+Build a complete, interactive Football Academy Management and Player Development System for CRIMSON KINGS FC.
+
+This must be a working application, not just a dashboard design or static website.
+
+The system must manage a footballer’s entire development journey, from the day they join the academy until they are ready for the senior/reserve team or professional football.
+
+The application should answer five fundamental questions:
+
+Who is this player?
+What is the player’s current ability?
+What weaknesses and strengths does the player have?
+What exactly should the player train to improve?
+How do we measure whether the player is improving?
+Use an elegant European football-club aesthetic:
+
+Midnight navy.
+Deep crimson.
+Antique gold.
+White typography.
+Premium, professional dashboard.
+Responsive desktop, tablet and mobile interface.
+MODULE 1: PLAYER REGISTRATION AND PROFILE
+Create an individual digital profile for every academy player.
+
+Include:
+
+PERSONAL INFORMATION
+
+Player ID.
+Full name.
+Date of birth.
+Age.
+Nationality.
+Contact information.
+Emergency contact.
+Parent/guardian details for minors.
+Academy joining date.
+Previous clubs and academies.
+FOOTBALL INFORMATION
+
+Primary position.
+Secondary position.
+Preferred foot: right, left or both.
+Height and weight.
+Playing experience.
+Previous competition level.
+Jersey number.
+Current development category.
+Current team and age group.
+PLAYER CHARACTERISTICS
+
+Technical strengths.
+Technical weaknesses.
+Physical strengths.
+Tactical understanding.
+Psychological characteristics.
+Preferred playing style.
+Player development objectives.
+Include a player photograph, player card and development history.
+
+Create age groups that administrators can customise:
+
+U8–U10: Foundation.
+U11–U13: Development.
+U14–U16: Performance development.
+U17–U19: Elite development.
+U20–U23: Transition to senior football.
+Never compare young players using senior-player standards. All benchmarks must be age-, position- and development-stage appropriate.
+
+MODULE 2: COMPLETE PLAYER ASSESSMENT AND RATING SYSTEM
+This is one of the most important modules.
+
+Create a transparent player evaluation framework using a 100-point scoring model.
+
+Every assessment must explain:
+
+What is being measured.
+Why it matters.
+How to test it.
+How to score it.
+What a good performance looks like.
+What the player needs to improve.
+Use the following initial weighting for outfield players.
+
+A. Technical ability – 25 points
+Assess:
+
+First touch and ball control.
+Passing accuracy and passing range.
+Short and long passing.
+Ball reception under pressure.
+Dribbling.
+One-versus-one attacking ability.
+Finishing.
+Shooting technique.
+Weak-foot ability.
+Ball protection.
+Create measurable tests for every skill.
+
+Examples:
+
+Passing accuracy test.
+First-touch control test.
+Slalom dribbling test.
+Weak-foot passing test.
+Finishing accuracy test.
+One-versus-one attacking assessment.
+B. Tactical intelligence – 25 points
+Assess:
+
+Scanning and awareness.
+Positioning.
+Decision-making.
+Understanding space.
+Attacking movement.
+Defensive positioning.
+Pressing intelligence.
+Counter-pressing.
+Transitions between attack and defence.
+Understanding team tactics.
+Evaluate what the player does before, during and after receiving the ball.
+
+Do not judge tactical ability solely by goals, assists or possession statistics.
+
+C. Physical performance – 15 points
+Assess:
+
+Acceleration.
+Maximum speed.
+Agility.
+Change of direction.
+Aerobic endurance.
+Strength.
+Explosive power.
+Balance.
+Coordination.
+Mobility.
+Include appropriate testing options:
+
+5m and 10m sprint.
+20m sprint.
+Agility/change-of-direction test.
+Repeated running test.
+Jump assessment.
+Balance assessment.
+Mobility screening.
+Tests must be age-appropriate and supervised by qualified staff.
+
+Physical scores must account for growth and maturation. Do not automatically disadvantage late-maturing players or use height, weight or speed as a proxy for football talent.
+
+D. Psychological and learning ability – 15 points
+Assess:
+
+Concentration.
+Confidence.
+Discipline.
+Resilience.
+Coachability.
+Ability to accept feedback.
+Decision-making under pressure.
+Emotional control.
+Motivation.
+Willingness to learn.
+Include coach observations and player self-assessment.
+
+Never use psychological scoring to diagnose a mental health condition.
+
+E. Match performance – 15 points
+Assess:
+
+Match involvement.
+Decision-making during matches.
+Contribution to attacking play.
+Defensive contribution.
+Off-the-ball movement.
+Consistency.
+Work rate.
+Adaptability.
+Understanding of the assigned role.
+Performance under pressure.
+Include match reports and video analysis where consent and appropriate permissions are available.
+
+F. Professional habits and teamwork – 5 points
+Assess:
+
+Training attendance.
+Punctuality and preparation.
+Teamwork.
+Communication.
+Personal responsibility.
+Make all weightings configurable by the academy technical director.
+
+Rating methodology
+Every assessment criterion must have a score from 1 to 5.
+
+Use these scoring descriptions:
+
+1 – Beginner: Requires substantial guidance.
+
+2 – Developing: Can perform the skill in basic situations but struggles with pressure.
+
+3 – Competent: Consistently demonstrates age-appropriate ability.
+
+4 – Advanced: Performs effectively under pressure and in complex situations.
+
+5 – Exceptional: Consistently demonstrates high-level execution and adaptability.
+
+Calculate the final score as:
+
+Category points = (Average criterion score / 5) × Category maximum points.
+
+Overall player rating = Sum of all category points.
+
+The maximum score is 100.
+
+Use these initial performance bands:
+
+0–39: Foundation required.
+40–54: Early development.
+55–69: Developing.
+70–79: Competitive academy level.
+80–89: Advanced academy level.
+90–100: Exceptional academy performance.
+These are provisional internal benchmarks, not universal professional standards. Allow the technical director to configure them.
+
+Do not confuse the current performance score with future potential.
+
+Display separately:
+
+Current ability.
+Improvement since the previous assessment.
+Position-specific suitability.
+Development consistency.
+Training engagement.
+Readiness for the next development stage.
+Never make selection, release or promotion decisions from one numerical score alone.
+
+MODULE 3: POSITION-SPECIFIC PLAYER EVALUATION
+Create dedicated assessment systems for every playing position.
+
+GOALKEEPER:
+
+Shot stopping.
+Handling.
+Reflexes.
+Positioning.
+One-versus-one situations.
+High-ball control.
+Cross management.
+Distribution.
+Footwork.
+Communication.
+Sweeper-keeper decisions.
+Defensive organisation.
+CENTRAL DEFENDER:
+
+Tackling.
+Interceptions.
+Defensive positioning.
+Aerial ability.
+Marking.
+Anticipation.
+Recovery speed.
+Passing under pressure.
+Defensive leadership.
+Building from the back.
+FULL-BACK / WING-BACK:
+
+Defensive one-versus-one.
+Overlapping runs.
+Underlapping runs.
+Recovery runs.
+Crossing.
+Pressing.
+Positioning.
+Passing combinations.
+Transition speed.
+CENTRAL MIDFIELDER:
+
+Scanning.
+Ball retention.
+Progressive passing.
+Press resistance.
+Spatial awareness.
+Defensive interceptions.
+Tempo control.
+Switching play.
+Decision-making.
+DEFENSIVE MIDFIELDER:
+
+Screening.
+Tactical positioning.
+Ball recovery.
+Interceptions.
+Defensive awareness.
+Distribution.
+Press resistance.
+Transition management.
+ATTACKING MIDFIELDER:
+
+Creativity.
+Final-third passing.
+Through balls.
+Spatial awareness.
+Receiving between lines.
+Chance creation.
+Shooting.
+Movement.
+WINGER:
+
+Acceleration.
+Dribbling.
+One-versus-one attacking.
+Crossing.
+Finishing.
+Off-the-ball movement.
+Decision-making.
+Defensive tracking.
+STRIKER:
+
+Finishing.
+Movement inside the box.
+Off-the-ball runs.
+Aerial ability.
+Hold-up play.
+Link-up play.
+Pressing.
+First touch.
+Positioning.
+Every position must have a separate performance report and relevant training recommendations.
+
+The technical director must be able to customise position-specific scoring weights.
+
+MODULE 4: PLAYER DEVELOPMENT PROGRAMME
+Build an individual development plan for every player.
+
+The system must automatically identify the player’s three biggest development priorities based on assessment results and coach observations.
+
+For each weakness, generate:
+
+Skill that needs improvement.
+Why the player needs to improve it.
+Specific training drill.
+Equipment required.
+Number of repetitions or training duration.
+Coaching instructions.
+Difficulty level.
+Easier progression.
+More advanced progression.
+Success measurement.
+Target completion date.
+Example:
+
+Player weakness: Weak-foot passing.
+
+Development target: Improve left-foot passing accuracy.
+
+Training programme:
+
+Wall passing with left foot.
+Short-distance passing combinations.
+First touch followed by left-foot passing.
+Passing through target gates.
+Small-sided games with a weak-foot constraint.
+Progress tracking:
+
+Initial accuracy: 45%.
+Target accuracy: 70%.
+Current accuracy: Updated after each assessment.
+Do not generate random drills. Every drill must address a specific development need.
+
+MODULE 5: TRAINING SESSION BUILDER
+Create a professional academy training planner.
+
+Coaches should be able to design sessions using:
+
+Technical training.
+Tactical training.
+Physical development.
+Small-sided games.
+Position-specific training.
+Match simulation.
+Recovery sessions.
+Every session must include:
+
+Training objective.
+Age group.
+Player positions.
+Session duration.
+Warm-up.
+Main exercises.
+Coaching points.
+Required equipment.
+Player numbers.
+Drill diagrams or visual descriptions.
+Progression.
+Regression.
+Cool-down.
+Post-session evaluation.
+Include example drill categories:
+
+TECHNICAL:
+
+Ball mastery.
+First touch.
+Passing.
+Receiving.
+Shooting.
+Dribbling.
+TACTICAL:
+
+Building from the back.
+Possession.
+Pressing.
+Counter-attacking.
+Defensive organisation.
+Transition play.
+Creating space.
+PHYSICAL:
+
+Speed.
+Agility.
+Coordination.
+Strength.
+Endurance.
+Mobility.
+GAME-BASED:
+
+1v1.
+2v2.
+3v3.
+4v4.
+5v5.
+7v7.
+9v9.
+11v11.
+The AI should recommend exercises based on the player’s weaknesses, development stage and position.
+
+MODULE 6: NEW PLAYER INTAKE AND DEVELOPMENT PATHWAY
+Create a dedicated pathway for a player joining the academy for the first time.
+
+STAGE 1 – REGISTRATION AND INDUCTION
+
+Collect:
+
+Player details.
+Previous football experience.
+Preferred position.
+Preferred foot.
+Previous injuries and relevant medical information, with appropriate consent.
+Emergency contact.
+Player’s personal objectives.
+Parent/guardian consent where necessary.
+STAGE 2 – INITIAL OBSERVATION
+
+Do not immediately judge a new player.
+
+Observe the player during:
+
+Ball mastery.
+Passing.
+Receiving.
+Dribbling.
+Small-sided games.
+Movement.
+Communication.
+Interaction with teammates.
+STAGE 3 – BASELINE ASSESSMENT
+
+Complete:
+
+Technical assessment.
+Tactical assessment.
+Physical screening.
+Psychological and learning observations.
+Position-specific assessment.
+Mark missing data clearly. Do not invent a score.
+
+STAGE 4 – PERSONAL DEVELOPMENT PLAN
+
+Generate:
+
+Three main strengths.
+Three main weaknesses.
+Three development objectives.
+Weekly training priorities.
+Suggested drills.
+Coach feedback.
+STAGE 5 – TRAINING INTEGRATION
+
+Create an initial 4-week integration programme.
+
+Week 1: Observation, orientation and basic technical assessment.
+
+Week 2: Technical development and familiarisation with the academy’s playing principles.
+
+Week 3: Position-specific training and tactical understanding.
+
+Week 4: Reassessment and creation of a longer individual development plan.
+
+Adjust training volume and intensity to age, experience, health, recovery and existing workload.
+
+STAGE 6 – DEVELOPMENT REVIEW
+
+Review progress at 4–6 week intervals.
+
+Produce reports showing:
+
+Initial score.
+Current score.
+Improvement.
+Remaining weaknesses.
+Coach recommendations.
+Next training priorities.
+Allow a player to progress through the academy when supported by sustained evidence and a coach/technical director review.
+
+MODULE 7: MATCH ANALYSIS AND PERFORMANCE REPORTS
+Create a match-analysis system.
+
+For each match, record:
+
+Minutes played.
+Starting position.
+Substitutions.
+Goals.
+Assists.
+Shots.
+Passing accuracy.
+Chances created.
+Successful dribbles.
+Tackles.
+Interceptions.
+Duels.
+Possession losses.
+Defensive actions.
+Positioning observations.
+Key positive contributions.
+Areas requiring improvement.
+Allow coaches to enter qualitative observations and attach match video links where permitted.
+
+Produce reports comparing:
+
+Training performance.
+Match performance.
+Previous matches.
+Position-specific requirements.
+Do not judge players using raw statistics without considering playing time, role, opposition quality and match context.
+
+MODULE 8: PHYSICAL DEVELOPMENT AND PLAYER WELLBEING
+Create a sports science module.
+
+Record:
+
+Speed test results.
+Agility test results.
+Endurance.
+Strength and power assessments.
+Mobility.
+Coordination.
+Growth trends where appropriate.
+Training load.
+Recovery.
+Sleep and subjective wellness reports.
+Injury and return-to-play status.
+Include:
+
+Pre-training screening.
+Warm-up recommendations.
+Recovery recommendations.
+Appropriate rest periods.
+Injury prevention education.
+Any medical assessment, diagnosis, rehabilitation or return-to-play clearance must remain under qualified healthcare professionals.
+
+Do not prescribe excessive training or use fitness testing as punishment.
+
+MODULE 9: PLAYER PROGRESS DASHBOARD
+Every player should have a visual development dashboard.
+
+Display:
+
+Overall performance score.
+Technical score.
+Tactical score.
+Physical score.
+Psychological/learning score.
+Match performance score.
+Professional habits score.
+Include:
+
+Radar chart.
+Progress graphs.
+Position-specific comparison.
+Strengths and weaknesses.
+Development milestones.
+Training attendance.
+Recent coach feedback.
+Individual development objectives.
+Allow comparisons across the same player over different assessment periods.
+
+Create a player report that coaches can download as PDF.
+
+MODULE 10: COACH AND TECHNICAL DIRECTOR DASHBOARD
+Create different access levels.
+
+ACADEMY DIRECTOR:
+
+View all teams.
+Monitor player development.
+Review coach performance.
+Approve promotion decisions.
+Configure assessment weightings.
+Monitor academy-wide progress.
+TECHNICAL DIRECTOR:
+
+Assess individual players.
+Define playing philosophy.
+Create development plans.
+Review player ratings.
+Approve individual targets.
+COACH:
+
+Access assigned teams.
+Record attendance.
+Create training sessions.
+Evaluate players.
+Submit match reports.
+Recommend training priorities.
+PLAYER:
+
+View personal progress.
+See training objectives.
+Review coach feedback.
+Complete self-assessments.
+PARENT/GUARDIAN:
+
+View authorised information about their child.
+See development objectives.
+View attendance and approved reports.
+Contact the academy through approved channels.
+All roles must have appropriate access restrictions.
+
+MODULE 11: AI FOOTBALL DEVELOPMENT ASSISTANT
+Create an AI assistant inside the academy system.
+
+The assistant should answer questions such as:
+
+What are this player’s three biggest weaknesses?
+Which drills should this player complete this week?
+Is the player improving compared with the previous assessment?
+Which position best matches the player’s current abilities?
+Which areas prevent this player from progressing?
+How should the coach structure this player’s next training session?
+Which players need additional technical attention?
+Which players are ready for a higher level of training?
+Which players have improved the most over the last three months?
+The AI must use recorded player data and must never invent results.
+
+Every recommendation must explain its reasoning.
+
+The AI must distinguish measured evidence from coach opinion and missing information.
+
+It must not automatically release, select, promote or reject an academy player.
+
+MODULE 12: ACADEMY ANALYTICS AND REPORTING
+Create reports for:
+
+Most improved players.
+Players requiring additional support.
+Position-wise player development.
+Training attendance.
+Team technical development.
+Academy-wide assessment averages.
+Match performance.
+Training participation.
+Development plan completion.
+Player progression between age groups.
+Include monthly, quarterly and annual reports.
+
+Allow CSV and PDF exports.
+
+MODULE 13: DATA QUALITY, SAFEGUARDING AND PRIVACY
+The application must follow these rules:
+
+Do not fabricate player statistics.
+Clearly identify missing assessment information.
+Maintain assessment dates and evaluator identities.
+Keep an audit history of score changes.
+Restrict access to sensitive player information.
+Obtain appropriate consent for minors.
+Protect medical and injury information.
+Provide appropriate parent/guardian access.
+Use secure authentication and role-based access.
+Do not publicly rank children.
+Do not use a player’s numerical rating as the sole criterion for academy selection.
+FINAL DEVELOPMENT INSTRUCTIONS
+Build the application as a fully working, responsive football academy management platform.
+
+Prioritise the following:
+
+Professional dashboard.
+Player registration and profiles.
+Transparent 100-point assessment system.
+Position-specific assessment.
+Individual development plans.
+Training session builder.
+New-player onboarding.
+Match analysis.
+Progress tracking.
+AI-powered training recommendations.
+Include a realistic set of clearly labelled demo players to demonstrate the system.
+
+Make every dashboard, button, assessment form, chart, filter and report functional.
+
+Provide persistent data storage. If a backend is not configured, use local persistence for the prototype and clearly identify the limitations.
+
+Build the application in logical modules. Do not omit functionality simply to make the design look attractive.
+
+The final product should operate like a professional European football academy’s internal player development and performance management platform.

@@ -1,0 +1,261 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Default-Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidRoomCode(code) {
+      return code is string && code.size() >= 4 && code.size() <= 12 && code.matches('^[A-Z0-9]+$');
+    }
+
+    function isRoomMember(roomCode) {
+      return exists(/databases/$(database)/documents/rooms/$(roomCode))
+        && request.auth.uid in get(/databases/$(database)/documents/rooms/$(roomCode)).data.memberUids;
+    }
+
+    function isRoomMemberAfter(roomCode) {
+      return existsAfter(/databases/$(database)/documents/rooms/$(roomCode))
+        && request.auth.uid in getAfter(/databases/$(database)/documents/rooms/$(roomCode)).data.memberUids;
+    }
+
+    // Validation Blueprints
+    function isValidUserProfile(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'photoUrl', 'activeRoomCode', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == uid && data.uid.size() <= 128
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 64
+        && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 512))
+        && (!('activeRoomCode' in data) || (data.activeRoomCode is string && data.activeRoomCode.size() <= 12))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRoom(data, roomCode) {
+      return data.keys().hasAll([
+          'roomCode', 'name', 'hostUid', 'status', 'version',
+          'currentMatchweek', 'totalMatchweeks', 'memberUids',
+          'leagueData', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'roomCode', 'name', 'hostUid', 'status', 'version',
+          'currentMatchweek', 'totalMatchweeks', 'memberUids',
+          'leagueData', 'createdAt', 'updatedAt'
+        ])
+        && data.roomCode is string && data.roomCode == roomCode
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 64
+        && data.hostUid is string && isValidId(data.hostUid)
+        && data.status in ['LOBBY', 'ACTIVE', 'PAUSED']
+        && data.version is int && data.version >= 1
+        && data.currentMatchweek is int && data.currentMatchweek >= 1 && data.currentMatchweek <= 60
+        && data.totalMatchweeks is int && data.totalMatchweeks >= 2 && data.totalMatchweeks <= 60
+        && data.memberUids is list && data.memberUids.size() >= 1 && data.memberUids.size() <= 3
+        && data.memberUids[0] is string
+        && data.leagueData is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRoomMemberDoc(data, memberUid) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'brotherSlot', 'clubId', 'clubName',
+          'shortCode', 'online', 'lastSeen', 'joinedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'photoUrl', 'brotherSlot', 'clubId',
+          'clubName', 'shortCode', 'online', 'lastSeen', 'joinedAt'
+        ])
+        && data.uid is string && data.uid == memberUid && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 64
+        && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 512))
+        && data.brotherSlot is int && data.brotherSlot >= 1 && data.brotherSlot <= 3
+        && data.clubId is string && isValidId(data.clubId)
+        && data.clubName is string && data.clubName.size() >= 1 && data.clubName.size() <= 40
+        && data.shortCode is string && data.shortCode.size() >= 2 && data.shortCode.size() <= 4
+        && data.online is bool
+        && data.lastSeen is timestamp
+        && data.joinedAt is timestamp;
+    }
+
+    function isValidClubPrivate(data, roomCode, clubId) {
+      return data.keys().hasAll(['roomCode', 'clubId', 'ownerUid', 'version', 'privateClub', 'updatedAt'])
+        && data.keys().hasOnly(['roomCode', 'clubId', 'ownerUid', 'version', 'privateClub', 'updatedAt'])
+        && data.roomCode is string && data.roomCode == roomCode
+        && data.clubId is string && data.clubId == clubId
+        && data.ownerUid is string && isValidId(data.ownerUid)
+        && data.version is int && data.version >= 1
+        && data.privateClub is map
+        && data.updatedAt is timestamp;
+    }
+
+    // Startup Connection Health Check (read-only ping)
+    match /test/{docId} {
+      allow get: if isSignedIn() && isValidId(docId);
+      allow list, write: if false;
+    }
+
+    // Private User Profiles (PII Isolated per UID)
+    match /users/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming(), userId)
+        && (!('uid' in existing()) || incoming().uid == existing().uid)
+        && (!('email' in existing()) || incoming().email == existing().email)
+        && (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt)
+        && incoming().updatedAt == request.time
+        && (
+          ('uid' in existing() && 'email' in existing() && 'createdAt' in existing()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoUrl', 'activeRoomCode', 'updatedAt']))
+          || (
+            !('uid' in existing() && 'email' in existing() && 'createdAt' in existing())
+            && incoming().diff(existing()).affectedKeys().hasOnly(['uid', 'email', 'displayName', 'photoUrl', 'activeRoomCode', 'createdAt', 'updatedAt'])
+          )
+        );
+      allow delete: if false;
+    }
+
+    // Shared Multiplayer Rooms
+    match /rooms/{roomCode} {
+      allow get: if isVerifiedUser()
+        && isValidRoomCode(roomCode)
+        && (
+          resource == null
+          || request.auth.uid in existing().memberUids
+          || (existing().status == 'LOBBY' && existing().memberUids.size() < 3)
+        );
+      allow list: if isVerifiedUser() && request.auth.uid in existing().memberUids;
+      allow create: if isVerifiedUser()
+        && isValidRoomCode(roomCode)
+        && isValidRoom(incoming(), roomCode)
+        && incoming().hostUid == request.auth.uid
+        && incoming().status == 'LOBBY'
+        && incoming().version == 1
+        && incoming().memberUids.size() == 1
+        && incoming().memberUids[0] == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidRoomCode(roomCode)
+        && isValidRoom(incoming(), roomCode)
+        && incoming().roomCode == existing().roomCode
+        && incoming().hostUid == existing().hostUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().version == existing().version + 1
+        && (
+          // Action 1: Joining open LOBBY room (max 3 brothers)
+          (
+            existing().status == 'LOBBY'
+            && existing().memberUids.size() < 3
+            && !(request.auth.uid in existing().memberUids)
+            && incoming().status == 'LOBBY'
+            && incoming().memberUids.size() == existing().memberUids.size() + 1
+            && request.auth.uid in incoming().memberUids
+            && incoming().memberUids.hasAll(existing().memberUids)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'leagueData', 'version', 'updatedAt'])
+          )
+          // Action 2: Host starts league from LOBBY to ACTIVE
+          || (
+            request.auth.uid == existing().hostUid
+            && existing().status == 'LOBBY'
+            && incoming().status == 'ACTIVE'
+            && incoming().memberUids == existing().memberUids
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'leagueData', 'version', 'updatedAt'])
+          )
+          // Action 3: Room member updates shared league state (fixtures, standings, trades, matchweek)
+          || (
+            request.auth.uid in existing().memberUids
+            && incoming().memberUids == existing().memberUids
+            && incoming().status == existing().status
+            && incoming().diff(existing()).affectedKeys().hasOnly(['currentMatchweek', 'totalMatchweeks', 'leagueData', 'version', 'updatedAt'])
+          )
+        );
+      allow delete: if false;
+
+      // Subcollection: Room Members Presence & Seat Assignment
+      match /members/{memberUid} {
+        allow get: if isVerifiedUser() && isValidId(memberUid) && isRoomMember(roomCode);
+        allow list: if false;
+        allow create: if isVerifiedUser()
+          && isValidId(memberUid)
+          && request.auth.uid == memberUid
+          && isValidRoomMemberDoc(incoming(), memberUid)
+          && incoming().joinedAt == request.time
+          && incoming().lastSeen == request.time
+          && isRoomMemberAfter(roomCode);
+        allow update: if isVerifiedUser()
+          && isValidId(memberUid)
+          && request.auth.uid == memberUid
+          && isValidRoomMemberDoc(incoming(), memberUid)
+          && incoming().uid == existing().uid
+          && incoming().brotherSlot == existing().brotherSlot
+          && incoming().clubId == existing().clubId
+          && incoming().joinedAt == existing().joinedAt
+          && incoming().lastSeen == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoUrl', 'clubName', 'shortCode', 'online', 'lastSeen'])
+          && isRoomMember(roomCode);
+        allow delete: if false;
+      }
+
+      // Subcollection: Strictly Owner-Private Club State (Finances, OVRs, Wages, Academy)
+      match /clubPrivates/{clubId} {
+        allow get: if isVerifiedUser()
+          && isValidId(clubId)
+          && isRoomMember(roomCode)
+          && (resource == null || existing().ownerUid == request.auth.uid);
+        allow list: if false;
+        allow create: if isVerifiedUser()
+          && isValidId(clubId)
+          && isValidClubPrivate(incoming(), roomCode, clubId)
+          && incoming().ownerUid == request.auth.uid
+          && incoming().version == 1
+          && incoming().updatedAt == request.time
+          && isRoomMemberAfter(roomCode);
+        allow update: if isVerifiedUser()
+          && isValidId(clubId)
+          && isValidClubPrivate(incoming(), roomCode, clubId)
+          && existing().ownerUid == request.auth.uid
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().roomCode == existing().roomCode
+          && incoming().clubId == existing().clubId
+          && incoming().version == existing().version + 1
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['privateClub', 'version', 'updatedAt'])
+          && isRoomMember(roomCode);
+        allow delete: if false;
+      }
+    }
+  }
+}

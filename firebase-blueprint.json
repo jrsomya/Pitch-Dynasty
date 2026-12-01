@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated player profile with unique Firebase UID, display name, and active room pointer.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "photoUrl": { "type": "string", "maxLength": 512 },
+        "activeRoomCode": { "type": "string", "maxLength": 12 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "MultiplayerRoom": {
+      "title": "MultiplayerRoom",
+      "description": "Shared multiplayer room holding public league standings, fixtures, market pool, trades, and optimistic lock version.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "minLength": 4, "maxLength": 12, "pattern": "^[A-Z0-9]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "hostUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["LOBBY", "ACTIVE", "PAUSED"] },
+        "version": { "type": "integer" },
+        "currentMatchweek": { "type": "integer" },
+        "totalMatchweeks": { "type": "integer" },
+        "memberUids": { "type": "array", "description": "Up to 3 brother UIDs in the room" },
+        "leagueData": { "type": "object", "description": "Shared public league tables, fixtures, market pool, trades, and season history" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "name", "hostUid", "status", "version", "currentMatchweek", "totalMatchweeks", "memberUids", "leagueData", "createdAt", "updatedAt"]
+    },
+    "RoomMember": {
+      "title": "RoomMember",
+      "description": "Live brother presence and claimed club identity in a multiplayer room.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "photoUrl": { "type": "string", "maxLength": 512 },
+        "brotherSlot": { "type": "integer" },
+        "clubId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clubName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "shortCode": { "type": "string", "minLength": 2, "maxLength": 4 },
+        "online": { "type": "boolean" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "brotherSlot", "clubId", "clubName", "shortCode", "online", "lastSeen", "joinedAt"]
+    },
+    "ClubPrivateState": {
+      "title": "ClubPrivateState",
+      "description": "Owner-only confidential club finances, full squad OVRs, wages, staff, sponsors, facilities, and academy OS.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "minLength": 4, "maxLength": 12, "pattern": "^[A-Z0-9]+$" },
+        "clubId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "version": { "type": "integer" },
+        "privateClub": { "type": "object", "description": "Full private Club object and academyPlatform workspace" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "clubId", "ownerUid", "version", "privateClub", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile keyed by Firebase Auth UID"
+    },
+    "/rooms/{roomCode}": {
+      "schema": { "$ref": "#/entities/MultiplayerRoom" },
+      "description": "Authoritative shared multiplayer room and public league state"
+    },
+    "/rooms/{roomCode}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/RoomMember" },
+      "description": "Brother seat assignment and real-time online presence"
+    },
+    "/rooms/{roomCode}/clubPrivates/{clubId}": {
+      "schema": { "$ref": "#/entities/ClubPrivateState" },
+      "description": "Strictly private club financials, OVRs, wages, and academy state readable/writable only by ownerUid"
+    }
+  }
+}

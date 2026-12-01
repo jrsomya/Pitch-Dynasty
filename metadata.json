@@ -1,0 +1,8 @@
+{
+  "name": "Pitch Dynasty",
+  "description": "Two-player multi-season football club builder, transfer trading, stadium upgrades, and interactive matchday league game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
